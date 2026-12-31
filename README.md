@@ -2,7 +2,7 @@
 
 [Portfolio](https://kevinliu-dev.vercel.app/) · [PolicyLens](https://github.com/K-L-16/PolicyLens) · [SpotFlow](https://github.com/K-L-16/SpotFlow-High-Concurrency-Backend)
 
-My portfolio covers applied AI, backend systems and test infrastructure. The experience, project benchmarks and links are in the HTML, so the work is readable before JavaScript loads.
+My portfolio covers applied AI, backend systems and test infrastructure. The background, selected projects, technical skills and links are in the HTML, so the work is readable before JavaScript loads.
 
 ## Development
 

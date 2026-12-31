@@ -30,3 +30,18 @@ test('contact information stays masked on the page', () => {
   assert.match(page, /\[at\].*\[dot\]/);
   assert.doesNotMatch(page, /mailto:|[\w.-]+@[\w.-]+\.[a-z]{2,}|\d{3}-\d{3}-\d{4}/i);
 });
+
+test('portfolio keeps only the requested experience and projects', () => {
+  assert.equal((page.match(/class="background-row"/g) || []).length, 2);
+  assert.equal((page.match(/class="project-row"/g) || []).length, 2);
+  assert.match(page, /University of Waterloo/);
+  assert.match(page, /Agfa HealthCare/);
+  assert.match(page, /AI Enablement Test Developer \(Co-op\)/);
+  assert.doesNotMatch(page, /WE Accelerate|Web3|NDCG|QPS|1,300|held-out synthetic|26 injected|75 end-to-end|Lighthouse/i);
+});
+
+test('skills include the broader technical toolkit', () => {
+  const skills = page.slice(page.indexOf('<section id="skills"'), page.indexOf('</section>', page.indexOf('<section id="skills"')));
+  for (const label of ['Languages', 'AI &amp; retrieval', 'Backend', 'Frontend', 'Data &amp; messaging', 'DevOps &amp; tools']) assert.ok(skills.includes(label), label);
+  for (const skill of ['JavaScript','HTML','CSS','Shell','React','Node.js','Express.js','GitLab','Docker Compose','Postman','JMeter','LangGraph','Milvus','Redis']) assert.ok(skills.includes('>'+skill+'<'),skill);
+});
