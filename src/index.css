@@ -18,10 +18,6 @@
   --accent-wash: #edf1f8;
   --art: #e9eef8;
   --contact: #e5ebf4;
-  --tile-lens: #e4edf9;
-  --tile-flow: #e9edf3;
-  --lens-ink: #365b99;
-  --flow-ink: #536a8e;
   --header-bg: #f8f9fcf2;
   --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --nav-height: 68px;
@@ -32,16 +28,16 @@
     color-scheme: dark;
     --paper: #101520; --ink: #edf0f8; --body: #bfc9da; --muted: #9daec4; --line: #2d384a;
     --accent: #89b6ff; --accent-ink: #111d33; --accent-wash: #20314b; --art: #192640;
-    --contact: #1a2537; --tile-lens: #1c304e; --tile-flow: #252e3b;
-    --lens-ink: #89b6ff; --flow-ink: #bacbe5; --header-bg: #101520f2;
+    --contact: #1a2537;
+    --header-bg: #101520f2;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #101520; --ink: #edf0f8; --body: #bfc9da; --muted: #9daec4; --line: #2d384a;
   --accent: #89b6ff; --accent-ink: #111d33; --accent-wash: #20314b; --art: #192640;
-  --contact: #1a2537; --tile-lens: #1c304e; --tile-flow: #252e3b;
-  --lens-ink: #89b6ff; --flow-ink: #bacbe5; --header-bg: #101520f2;
+  --contact: #1a2537;
+  --header-bg: #101520f2;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -111,18 +107,14 @@ h1 span { color: var(--accent); }
 .period { text-align: right; font: 400 .76rem/1.4 var(--mono); color: var(--muted); }
 
 .project-list { border-block: 1px solid var(--line); }
-.project-row { display: grid; grid-template-columns: minmax(170px, .86fr) minmax(0, 2.6fr); gap: clamp(28px, 5vw, 60px); padding-block: 33px; align-items: center; }
+.project-row { padding-block: 28px; }
 .project-row + .project-row { border-top: 1px solid var(--line); }
-.project-art { aspect-ratio: 1.35; position: relative; display: grid; place-items: center; border-radius: 10px; overflow: hidden; background: var(--tile-lens); color: var(--lens-ink); --tile-fill: var(--tile-lens); }
-.project-art.flow { background: var(--tile-flow); color: var(--flow-ink); --tile-fill: var(--tile-flow); }
-.project-art svg { width: 100%; height: 100%; padding: 4px 5px 12px; }
-.project-art span { position: absolute; bottom: 12px; left: 15px; font: 500 .65rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
 .project-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
 .project-heading h3 { font-size: clamp(1.66rem, 3.1vw, 2.15rem); line-height: 1.13; letter-spacing: -.046em; font-weight: 670; margin-top: 4px; }
 .project-type { color: var(--muted); font-size: .78rem; font-weight: 550; }
 .project-link { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-weight: 610; color: var(--accent); font-size: .84rem; padding-block: 9px; }
 .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.project-body > p { max-width: 66ch; color: var(--body); font-size: .96rem; line-height: 1.72; margin: 13px 0 20px; }
+.project-body > p { max-width: 88ch; color: var(--body); font-size: .96rem; line-height: 1.72; margin: 13px 0 20px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px 7px; list-style: none; margin: 0; padding: 0; align-items: baseline; }
 .tags li { border: 1px solid var(--line); border-radius: 4px; font-size: .76rem; font-weight: 520; color: var(--body); padding: 3px 8px; line-height: 1.45; }
 
@@ -146,7 +138,6 @@ h1 span { color: var(--accent); }
   .hero { column-gap: 27px; padding-top: 72px; }
   nav { gap: 18px; }
   .hero-foot { margin-top: 48px; }
-  .project-row { gap: 28px; }
 }
 @media (max-width: 820px) {
   :root { --nav-height: 62px; }
@@ -164,7 +155,6 @@ h1 span { color: var(--accent); }
   .hero-foot { margin-top: 36px; }
   .section { padding-top: 62px; }
   .hero-foot .social-row { gap: 12px; }
-  .project-row { grid-template-columns: minmax(140px,.6fr) minmax(0,1.6fr); gap: 22px; }
   .skill-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 26px; }
   .contact-panel { padding: 29px 27px; gap: 20px; }
 }
@@ -188,9 +178,7 @@ h1 span { color: var(--accent); }
   .background-row h3 { font-size: 1.02rem; }
   .background-row .period { font-size: .68rem; padding-top: 3px; }
   .subline { font-size: .81rem; }
-  .project-row { grid-template-columns: 1fr; padding-block: 23px; gap: 18px; }
-  .project-art { aspect-ratio: 1.65; }
-  .project-art svg { width: min(100%, 270px); }
+  .project-row { padding-block: 23px; }
   .project-body > p { font-size: .93rem; margin: 10px 0 16px; }
   .project-heading h3 { font-size: 1.89rem; }
   .skill-list { column-gap: 16px; }

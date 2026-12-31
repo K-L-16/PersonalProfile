@@ -45,3 +45,11 @@ test('skills include the broader technical toolkit', () => {
   for (const label of ['Languages', 'AI &amp; retrieval', 'Backend', 'Frontend', 'Data &amp; messaging', 'DevOps &amp; tools']) assert.ok(skills.includes(label), label);
   for (const skill of ['JavaScript','HTML','CSS','Shell','React','Node.js','Express.js','GitLab','Docker Compose','Postman','JMeter','LangGraph','Milvus','Redis']) assert.ok(skills.includes('>'+skill+'<'),skill);
 });
+
+test('project rows present text and technology tags without decorative thumbnails', () => {
+  const projects = page.slice(page.indexOf('<section id="projects"'), page.indexOf('</section>', page.indexOf('<section id="projects"')));
+  assert.doesNotMatch(projects, /class="project-art|<img\b|<svg\b[^>]*viewBox=/i);
+  assert.equal((projects.match(/class="project-body"/g) || []).length, 2);
+  assert.equal((projects.match(/class="project-link"/g) || []).length, 2);
+  assert.equal((projects.match(/class="tags"/g) || []).length, 2);
+});
