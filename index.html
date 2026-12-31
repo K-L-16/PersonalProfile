@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kevin Liu | Applied AI &amp; Backend Engineering</title>
-  <meta name="description" content="Kevin Liu, a Computer Science student at the University of Waterloo interested in applied AI and backend engineering. Explore my background, projects, and technical skills.">
-  <meta property="og:title" content="Kevin Liu | Applied AI &amp; Backend Engineering">
-  <meta property="og:description" content="Personal portfolio of Kevin Liu: applied AI, backend engineering, and software systems.">
+  <title>Kevin Liu — Software Developer</title>
+  <meta name="description" content="Kevin Liu, Computer Science at the University of Waterloo. Software development, applied AI and backend engineering.">
+  <meta property="og:title" content="Kevin Liu — Software Developer">
+  <meta property="og:description" content="A collection of software projects, from insurance document search to multiplayer games.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinliu-dev.vercel.app/">
   <link rel="canonical" href="https://kevinliu-dev.vercel.app/">
@@ -14,8 +14,8 @@
   <script>
     try {
       const theme = localStorage.getItem('theme');
-      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
-    } catch { /* CSS follows the system preference when storage is disabled. */ }
+      if (theme === 'light') document.documentElement.dataset.theme = 'light';
+    } catch { /* Use the default theme in private browsing. */ }
   </script>
   <link rel="stylesheet" href="/src/index.css">
   <script type="module" src="/src/main.js"></script>
@@ -25,13 +25,17 @@
   <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
-    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5L1 9ZM5 11v6q7 5 14 0v-6M22 10v6"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M8.7 21.5C4.6 22.7 4.6 19.4 3 19M16 22v-3.3a3 3 0 0 0-.85-2.2c3-.35 6.1-1.5 6.1-6.57a5.3 5.3 0 0 0-1.39-3.65 4.9 4.9 0 0 0-.13-3.67S18.6 2.25 16 4a13 13 0 0 0-7.7 0C5.7 2.25 4.6 2.61 4.6 2.61a5 5 0 0 0-.15 3.67A5.2 5.2 0 0 0 3 9.95c0 5 3.05 6.2 6.1 6.55a3 3 0 0 0-.84 2.2V22"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.1 8v9h2.8v-9Zm1.4-4.8a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 1 0 0-3.3Zm3.65 4.8v9h2.8v-4.55c0-1.55.5-2.3 1.7-2.3s1.55.95 1.55 2.4V19H19v-5.1c0-2.5-.73-4.2-3.35-4.2a3.02 3.02 0 0 0-2.8 1.55V10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.3a9 9 0 0 1-11-11A9 9 0 1 0 20.8 14.3Z"/></symbol>
   </svg>
   <header>
-    <div class="wrap nav">
-      <a class="logo" href="#top" aria-label="Kevin Liu, back to top"><span class="wordmark">kevin<span>.</span></span></a>
+    <div class="wrap bar">
+      <a href="#top" aria-label="Kevin Liu, back to top" class="mark">kevin<span>.</span></a>
       <nav id="nav" aria-label="Main">
         <a href="#about">About</a>
         <a href="#background">Background</a>
@@ -41,131 +45,96 @@
       </nav>
       <div class="controls">
         <a class="resume" href="/Kevin-Liu-Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
-        <button id="theme" hidden type="button" aria-label="Toggle dark mode">
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></svg>
+        <button type="button" id="theme" aria-label="Switch to light mode" hidden>
+          <svg class="sun" aria-hidden="true"><use href="#sun"/></svg><svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
         </button>
-        <button id="menu" type="button" hidden aria-label="Navigation menu" aria-expanded="false" aria-controls="nav">
+        <button id="menu" type="button" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
       </div>
     </div>
   </header>
-
-  <main id="main">
-    <section id="about" class="wrap hero" aria-labelledby="name">
+  <main id="main" class="wrap">
+    <section id="about" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Hello, I'm</p>
         <h1 id="name">Kevin Liu<span>.</span></h1>
-        <p class="focus">Applied AI &amp; Backend Engineering</p>
-        <p class="intro">I’m a Computer Science student at the University of Waterloo. I’m interested in building useful AI applications and reliable backend systems, and enjoy learning how software works from the ground up.</p>
-        <div class="actions">
-          <a class="button solid" href="#projects">Explore my work <svg aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="button text-button" href="/Kevin-Liu-Resume.pdf" target="_blank" rel="noopener">View résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <p class="role">Software Developer</p>
+        <p class="intro">I study Computer Science at the University of Waterloo and build software with a focus on applied AI and backend engineering.</p>
+        <div class="links">
+          <a class="button" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a aria-label="GitHub" href="https://github.com/K-L-16" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/kevin-liu-0516-" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
         </div>
       </div>
-      <div class="hero-aside">
-        <svg class="hero-art" viewBox="0 0 320 250" fill="none" aria-hidden="true">
-          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="currentColor" stroke-opacity=".1"/></pattern></defs>
-          <rect width="320" height="250" rx="3" fill="url(#grid)"/>
-          <g stroke="currentColor" stroke-width="1.1">
-            <rect x="48" y="32" width="224" height="186" rx="93" stroke-dasharray="3 6" opacity=".6"/>
-            <circle cx="160" cy="125" r="70" opacity=".42"/><ellipse cx="160" cy="125" rx="107" ry="43" transform="rotate(-26 160 125)" opacity=".7"/>
-            <ellipse cx="160" cy="125" rx="107" ry="43" transform="rotate(26 160 125)" opacity=".7"/>
-            <path d="M160 52v146M87 125h146" opacity=".3"/>
-            <circle cx="160" cy="125" r="25" fill="var(--art)" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M151 115v20m0-10 11-10m-11 10 11 10m6-20v20h9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="71" cy="166" r="4" fill="currentColor"/><circle cx="249" cy="84" r="4" fill="currentColor"/>
-            <circle cx="202" cy="181" r="4" fill="var(--art)"/><circle cx="118" cy="69" r="4" fill="var(--art)"/>
-          </g>
-        </svg>
-        <span class="art-label"><span>Learning by building.</span><span>Software &amp; systems</span></span>
-      </div>
-      <div class="hero-foot">
-        <span><strong>Currently</strong> Studying CS at Waterloo</span>
-        <div class="social-row">
-          <a href="https://github.com/K-L-16" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <a href="https://www.linkedin.com/in/kevin-liu-0516-" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <a href="#contact">Get in touch <svg aria-hidden="true"><use href="#down"/></svg></a>
-        </div>
-      </div>
+      <svg id="wave" viewBox="0 0 480 310" aria-hidden="true" focusable="false"></svg>
     </section>
-
-    <section id="background" class="wrap section" aria-labelledby="background-title">
-      <div class="section-head">
-        <p class="eyebrow"><span class="section-dot" aria-hidden="true"></span> Background</p>
-        <h2 id="background-title">Education &amp; experience.</h2>
-        <p>Education and industry experience.</p>
-      </div>
-      <div class="background-list">
-        <article class="background-row">
-          <div class="kind"><span class="dot" aria-hidden="true"></span> Education</div>
-          <div><h3>University of Waterloo</h3><p class="subline">Honours Bachelor of Computer Science</p></div>
-          <span class="period">Expected 2029</span>
-        </article>
-        <article id="experience" class="background-row">
-          <div class="kind"><span class="dot" aria-hidden="true"></span> Experience</div>
-          <div><h3>Agfa HealthCare</h3><p class="subline">AI Enablement Test Developer (Co-op)</p></div>
-          <span class="period">Sep – Dec 2026</span>
-        </article>
-      </div>
+    <section id="background" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <article class="background-row">
+        <span class="symbol"><svg aria-hidden="true"><use href="#cap"/></svg></span>
+        <div><h3>University of Waterloo</h3><p>Honours Bachelor of Computer Science</p></div>
+        <span class="date">Expected 2029</span>
+      </article>
+      <article class="background-row" id="experience">
+        <span class="symbol"><svg aria-hidden="true"><use href="#case"/></svg></span>
+        <div><h3>Agfa HealthCare</h3><p>AI Enablement Test Developer (Co-op)</p></div>
+        <span class="date">Sep – Dec 2026</span>
+      </article>
     </section>
-
-    <section id="projects" class="wrap section" aria-labelledby="projects-title">
-      <div class="section-head">
-        <p class="eyebrow"><span class="section-dot" aria-hidden="true"></span> Work</p>
-        <h2 id="projects-title">Selected projects.</h2>
-        <p>Two projects exploring applied AI and backend systems.</p>
-      </div>
-      <div class="project-list">
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid">
         <article class="project-row">
           <div class="project-body">
-            <div class="project-heading"><div><p class="project-type">Document intelligence</p><h3>PolicyLens</h3></div><a href="https://github.com/K-L-16/PolicyLens" aria-label="PolicyLens source code on GitHub" target="_blank" rel="noopener" class="project-link">Source <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-            <p>An AI-powered insurance analysis platform for comparing policies and finding supporting clauses. It combines hybrid document retrieval with a supervisor-based multi-agent workflow, page-level citations, and human-reviewed claim drafts.</p>
-            <ul class="tags" aria-label="PolicyLens technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>Milvus</li><li>PostgreSQL</li><li>Redis</li><li>RAG</li><li>MCP</li><li>Docling</li><li>Docker</li></ul>
+            <h3><a class="project-link" title="View source on GitHub" href="https://github.com/K-L-16/PolicyLens" target="_blank" rel="noopener" aria-label="PolicyLens source on GitHub">PolicyLens<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>An AI assistant that compares insurance policies and cites the relevant pages.</p>
+            <ul class="tags" aria-label="PolicyLens technologies"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Milvus</li><li>RAG</li><li>MCP</li></ul>
           </div>
         </article>
         <article class="project-row">
           <div class="project-body">
-            <div class="project-heading"><div><p class="project-type">Distributed systems</p><h3>SpotFlow</h3></div><a href="https://github.com/K-L-16/SpotFlow-High-Concurrency-Backend" aria-label="SpotFlow source code on GitHub" target="_blank" rel="noopener" class="project-link">Source <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-            <p>A high-concurrency backend for voucher ordering and flash sales. Spring Boot powers the API, Redis handles stock checks and caching, and RabbitMQ queues orders for asynchronous MySQL processing.</p>
-            <ul class="tags" aria-label="SpotFlow technologies"><li>Java</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Redis</li><li>RabbitMQ</li><li>MySQL</li><li>Lua scripts</li><li>Docker Compose</li><li>JMeter</li></ul>
+            <h3><a class="project-link" title="View source on GitHub" href="https://github.com/K-L-16/SpotFlow-High-Concurrency-Backend" target="_blank" rel="noopener" aria-label="SpotFlow source on GitHub">SpotFlow<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>A flash-sale backend that reserves vouchers and queues orders when demand spikes.</p>
+            <ul class="tags" aria-label="SpotFlow technologies"><li>Java</li><li>Spring Boot</li><li>Redis</li><li>RabbitMQ</li><li>MySQL</li></ul>
+          </div>
+        </article>
+        <article class="project-row">
+          <div class="project-body">
+            <h3><a class="project-link" title="View source on GitHub" href="https://github.com/K-L-16/GoChat" target="_blank" rel="noopener" aria-label="GoChat source on GitHub">GoChat<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>A real-time messaging app for private chats, photo sharing and online status.</p>
+            <ul class="tags" aria-label="GoChat technologies"><li>React</li><li>Node.js</li><li>Socket.IO</li><li>MongoDB</li></ul>
+          </div>
+        </article>
+        <article class="project-row">
+          <div class="project-body">
+            <h3><a class="project-link" title="View source on GitHub" href="https://github.com/K-L-16/ImNotAi" target="_blank" rel="noopener" aria-label="I’m Not AI source on GitHub">I’m Not AI<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>A multiplayer game where players chat and vote to identify the hidden AI.</p>
+            <ul class="tags" aria-label="I’m Not AI technologies"><li>React</li><li>Spring Boot</li><li>WebSocket</li><li>STOMP</li></ul>
           </div>
         </article>
       </div>
     </section>
-
-    <section id="skills" class="wrap section" aria-labelledby="skills-title">
-      <div class="section-head">
-        <p class="eyebrow"><span class="section-dot" aria-hidden="true"></span> Toolkit</p>
-        <h2 id="skills-title">Technical skills.</h2>
-        <p>Languages, frameworks, and tools I’ve worked with.</p>
-      </div>
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
       <dl class="skill-list">
-        <div><dt>Languages</dt><dd><ul class="tags"><li>Python</li><li>Java</li><li>C</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>Shell</li></ul></dd></div>
-        <div><dt>AI &amp; retrieval</dt><dd><ul class="tags"><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>MCP</li><li>LangSmith</li><li>Docling</li><li>LLM evaluation</li></ul></dd></div>
-        <div><dt>Backend</dt><dd><ul class="tags"><li>FastAPI</li><li>Spring Boot</li><li>Spring Cloud</li><li>Spring Data JPA</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li></ul></dd></div>
-        <div><dt>Frontend</dt><dd><ul class="tags"><li>React</li><li>HTML</li><li>CSS</li></ul></dd></div>
-        <div><dt>Data &amp; messaging</dt><dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Milvus</li><li>Redis</li><li>RabbitMQ</li></ul></dd></div>
-        <div><dt>DevOps &amp; tools</dt><dd><ul class="tags"><li>Git</li><li>GitHub</li><li>GitLab</li><li>Docker</li><li>Docker Compose</li><li>Linux</li><li>Kubernetes</li><li>Helm</li><li>Jenkins</li><li>GitHub Actions</li><li>Postman</li><li>JMeter</li></ul></dd></div>
-      </dl>
+      <div><dt>Languages</dt><dd><ul><li>Python</li><li>Java</li><li>C</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>Shell</li></ul></dd></div>
+      <div><dt>AI &amp; retrieval</dt><dd><ul><li>LangChain</li><li>LangGraph</li><li>RAG</li><li>MCP</li><li>LangSmith</li><li>Docling</li><li>LLM evaluation</li></ul></dd></div>
+      <div><dt>Backend</dt><dd><ul><li>FastAPI</li><li>Spring Boot</li><li>Spring Cloud</li><li>Spring Data JPA</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li></ul></dd></div>
+      <div><dt>Frontend</dt><dd><ul><li>React</li><li>HTML</li><li>CSS</li></ul></dd></div>
+      <div><dt>Data &amp; messaging</dt><dd><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Milvus</li><li>Redis</li><li>RabbitMQ</li></ul></dd></div>
+      <div><dt>DevOps &amp; tools</dt><dd><ul><li>Git</li><li>GitHub</li><li>GitLab</li><li>Docker</li><li>Docker Compose</li><li>Linux</li><li>Kubernetes</li><li>Helm</li><li>Jenkins</li><li>GitHub Actions</li><li>Postman</li><li>JMeter</li></ul></dd></div>
+    </dl>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>I’m open to software development internships and co-op opportunities.</p>
+      <div class="contact-row">
+        <span id="masked-email">k376liu[at]uwaterloo[dot]ca</span>
+        <button type="button" class="button" id="copy-email" hidden><svg aria-hidden="true"><use href="#copy"/></svg> Copy email</button>
+      </div>
+      <p id="feedback" role="status"></p>
     </section>
   </main>
-
-  <footer id="contact" class="wrap footer">
-    <section class="contact-panel" aria-labelledby="contact-title">
-      <div>
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Contact</p>
-        <h2 id="contact-title">Let's connect.</h2>
-        <p>Open to internship opportunities in applied AI and backend engineering, or just a conversation about software.</p>
-      </div>
-      <div class="contact-links">
-        <button type="button" id="copy-email" class="button solid" hidden><svg aria-hidden="true"><use href="#copy"/></svg> Copy email</button>
-        <a class="button" href="https://www.linkedin.com/in/kevin-liu-0516-" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
-        <p class="address"><span id="masked-email">k376liu[at]uwaterloo[dot]ca</span><span role="status" id="feedback"></span></p>
-      </div>
-    </section>
-    <div class="bottom"><span>© <span id="year">2026</span> Kevin Liu</span><a href="/Kevin-Liu-Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#external"/></svg></a><a href="#top">Back to top ↑</a></div>
-  </footer>
+  <footer class="wrap"><span>© <span id="year">2026</span> Kevin Liu</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

@@ -20,7 +20,7 @@ test('all local assets exist', () => {
 });
 
 test('each featured project links to its own repository once', () => {
-  for (const name of ['PolicyLens', 'SpotFlow-High-Concurrency-Backend']) {
+  for (const name of ['PolicyLens', 'SpotFlow-High-Concurrency-Backend', 'GoChat', 'ImNotAi']) {
     assert.equal(references.filter(url => url === 'https://github.com/K-L-16/' + name).length, 1);
   }
   assert.doesNotMatch(page, /demo \/ details/i);
@@ -33,7 +33,7 @@ test('contact information stays masked on the page', () => {
 
 test('portfolio keeps only the requested experience and projects', () => {
   assert.equal((page.match(/class="background-row"/g) || []).length, 2);
-  assert.equal((page.match(/class="project-row"/g) || []).length, 2);
+  assert.equal((page.match(/class="project-row"/g) || []).length, 4);
   assert.match(page, /University of Waterloo/);
   assert.match(page, /Agfa HealthCare/);
   assert.match(page, /AI Enablement Test Developer \(Co-op\)/);
@@ -49,7 +49,13 @@ test('skills include the broader technical toolkit', () => {
 test('project rows present text and technology tags without decorative thumbnails', () => {
   const projects = page.slice(page.indexOf('<section id="projects"'), page.indexOf('</section>', page.indexOf('<section id="projects"')));
   assert.doesNotMatch(projects, /class="project-art|<img\b|<svg\b[^>]*viewBox=/i);
-  assert.equal((projects.match(/class="project-body"/g) || []).length, 2);
-  assert.equal((projects.match(/class="project-link"/g) || []).length, 2);
-  assert.equal((projects.match(/class="tags"/g) || []).length, 2);
+  assert.equal((projects.match(/class="project-body"/g) || []).length, 4);
+  assert.equal((projects.match(/class="project-link"/g) || []).length, 4);
+  assert.equal((projects.match(/class="tags"/g) || []).length, 4);
+});
+
+test('one top navigation and no secondary project list', () => {
+  assert.match(page, /<header>[^]*?<nav id="nav"[^]*?<\/header>/);
+  assert.doesNotMatch(page, /data-filter|data-groups|Side Projects|All repositories|<aside|Marathon|BiteGo|Tower Defense|Food Ordering API/i);
+  assert.equal(references.filter(u => u.startsWith('https://github.com/K-L-16/')).length, 4);
 });
