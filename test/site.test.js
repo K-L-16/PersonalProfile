@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const page = readFileSync('index.html', 'utf8');
+const references = Array.from(page.matchAll(/(?:href|src)="([^"]+)"/g), m => m[1]);
+
+test('all anchors have a target and IDs are unique', () => {
+  const ids = Array.from(page.matchAll(/\sid="([^"]+)"/g), m => m[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const url of references.filter(s => s.startsWith('#'))) {
+    assert.ok(ids.includes(url.slice(1)), url);
+  }
+});
+
+test('all local assets exist', () => {
+  for (const url of references.filter(s => s.startsWith('/'))) {
+    assert.ok(existsSync(url.startsWith('/src/') ? '.' + url : 'public' + url), url);
+  }
+});
+
+test('each featured project links to its own repository once', () => {
+  for (const name of ['PolicyLens', 'SpotFlow-High-Concurrency-Backend']) {
+    assert.equal(references.filter(url => url === 'https://github.com/K-L-16/' + name).length, 1);
+  }
+  assert.doesNotMatch(page, /demo \/ details/i);
+});
+
+test('contact information stays masked on the page', () => {
+  assert.match(page, /\[at\].*\[dot\]/);
+  assert.doesNotMatch(page, /mailto:|[\w.-]+@[\w.-]+\.[a-z]{2,}|\d{3}-\d{3}-\d{4}/i);
+});
